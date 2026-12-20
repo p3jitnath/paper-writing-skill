@@ -7,11 +7,17 @@ description: Plan, draft, revise, and scientifically review research papers, inc
 
 Develop a clear scientific argument whose claims match its evidence. Use polished publication-quality academic English for research manuscripts, with explicit logical transitions and consistent terminology. Adapt the narrative to theoretical, methodological, experimental, observational or applied work, using the weather and climate extensions when relevant.
 
+## Shared writing guidance
+
+When planning a manuscript or drafting, revising or reviewing English prose, read the installed `good-writing/SKILL.md` when available. Use its relevant guidance on the research question, supporting evidence, sentence flow, first-use explanations, comparisons, and manuscript sections. Follow this skill's workflow and specific manuscript rules, and respect the user's requested scope and the project and venue requirements. [Good Writing](https://github.com/p3jitnath/good-writing-skill)
+
+Also read the installed `avoid-ai-writing/SKILL.md` when available for a style pass on the same prose. Keep the author's voice, scientific meaning, citations, and required wording. [Avoid AI Writing](https://github.com/conorbronsdon/avoid-ai-writing)
+
 ## Mandatory GitHub refresh
 
 Before every invocation, even if this skill was used earlier in the session, run `python3 "<skill-dir>/scripts/refresh_skill.py"` using the actual skill directory. The helper attempts to download the latest `main` bundle from `https://github.com/p3jitnath/paper-writing-skill` through SSH Git, HTTPS Git with existing credential helpers, then an HTTPS archive for public access. Fallbacks can start while a slower attempt continues. Download and validation workers share a 120-second deadline by default, configurable through the positive finite number of seconds in `LLM_SKILL_REFRESH_TIMEOUT_SECONDS`, such as `240` for a slow connection.
 
-The helper prints the path of the selected `SKILL.md`. Open that file and use its directory for references, scripts and packaged assets throughout this invocation. Run the helper only once per invocation, including when the selected bundle repeats this instruction. A successful refresh selects a validated runtime copy without overwriting the installed bundle or unpublished edits.
+The helper prints the path of the selected `SKILL.md`. Open that file and use its bundle for references, scripts and assets. Run the helper only once per invocation. Keep the installed [shared writing guidance](#shared-writing-guidance) in effect. If the selected copy lacks that section, take the [prose conventions](references/prose_style.md) and [front matter guidance](references/front_matter.md) from the installed skill too.
 
 Use existing credentials without requesting passwords or tokens. If all attempts fail or the deadline expires, the helper reports the failure categories and selects the current bundle without an artificial wait. Briefly disclose the fallback. If the helper cannot run, use the current bundle and disclose that limitation. Attempt a fresh download on each new invocation.
 
@@ -29,18 +35,16 @@ For files, identify the active source, working revision and existing changes, re
 
 Reuse current audience, language variety, notation, review markup, figure profile, page constraints, and delivery settings. Read an existing project profile when supplied or recorded in the project instructions. Carry its audience and writing convention through all requested outputs, including formulations, README files, captions, comments, docstrings, reports and conversation. Keep institution colours, artwork, casing and explicit punctuation exceptions in that compact profile rather than making them universal skill rules. Retain the user's vocabulary exclusions and abstract limit of 2,000 characters including spaces. An existing context record helps substantial planning, but a local edit does not require one, a full audit or new experiments. Later specific instructions supersede conflicting earlier preferences. Keep planned, executed, verified, incorporated, and conclusive work distinct.
 
-For English prose you draft, revise or review, read the installed `avoid-ai-writing/SKILL.md` when available and apply its style guidance within the requested scope. Keep the manuscript's scientific meaning, citations, required wording and house style. [Upstream skill](https://github.com/conorbronsdon/avoid-ai-writing)
-
 ## Writing preferences
 
 - Always use exactly two or three descriptive words in each exported figure asset filename stem, joined with hyphens before the extension, such as `forecast-error.pdf` or `regional-skill-map.png`. Active TikZ source fragments follow the numbered `.tex` naming convention.
 - Use diplomatic, measured wording for clarifications, nuances, qualifications and criticism, keeping the scientific meaning and necessary corrections clear.
 - Use neutral, concise and descriptive subsection names that identify the topic or analysis without evaluative claims.
-- Divide every Discussion into titled subsections that explain supported strengths and contributions while providing honest, constructive criticism and material limitations.
+- Give every Discussion titled subsections and apply the shared Discussion guidance alongside the [section requirements](section_rhetorical_moves/discussion.md).
 - Introduce the paper's own work with “In this study, we …” after establishing the context. Use “investigate” to state the research question, as in “In this study, we investigated whether …” for completed work.
 - Always write Conclusions and descriptions of this or other papers in past tense, preserving what was completed, proposed or left unresolved.
-- Start the abstract's final sentence with “Together, …” and connect the supported findings to a specific future opportunity. See [abstract guidance](references/front_matter.md#abstract).
-- Start the final Conclusion paragraph with “This study established …” and match the abstract's main finding, scope and outlook. Use the exact phrase “in the future” in the last sentence to connect a specific opportunity for progress to the broader problem. See [the closing guidance](section_rhetorical_moves/discussion.md#move-7-end-on-the-consequential-implication).
+- Start the abstract's final sentence with “Together, …”. See [abstract guidance](references/front_matter.md#abstract).
+- Start the final Conclusion paragraph with “This study established …” and use the exact phrase “in the future” in the last sentence. See [the closing guidance](section_rhetorical_moves/discussion.md#move-7-end-on-the-consequential-implication).
 - Every paper must include an overview figure. Reuse a suitable existing figure or generate a faithful, editable overview using [TikZ, a LaTeX graphics system](https://ctan.org/pkg/pgf), when one is missing. Follow [the overview workflow](figure_synthesis_guide.md#required-overview-figure).
 
 Apply [prose conventions](references/prose_style.md) for tone, headings and tense, and [Discussion guidance](section_rhetorical_moves/discussion.md) for balanced subsection structure.
@@ -63,7 +67,7 @@ Read only relevant sections. Paths in backticks are relative to this skill direc
 
 | Task | Guidance |
 |---|---|
-| Draft, edit, or review prose | [Prose conventions](references/prose_style.md), including academic narrative, first-use definitions and confident evidence-based framing. Preserve the manuscript's voice. |
+| Draft, edit, or review prose | [Shared writing guidance](#shared-writing-guidance) and [scientific prose conventions](references/prose_style.md) for the manuscript's register, terminology and scientific argument. |
 | Draft or substantially revise an introduction | [Introduction structure](section_rhetorical_moves/introduction.md) and [introduction checklist](writing_checklists/intro_questions.md). Reserve the first two paragraphs for context and motivation, and cite 5–10 distinct works across the introduction, each only once. |
 | Create a paper folder or resolve draft clutter | [Paper workspace](references/paper_workspace.md), including the required flat layout and Git revision policy. |
 | Plan or substantially reframe a paper | [Project planning](references/project_planning.md) and [paper genres](references/paper_genres.md). |

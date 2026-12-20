@@ -8,21 +8,11 @@ Use either a descriptive scientific claim/capability or `Named method: functiona
 
 ## Abstract
 
-For abbreviation definitions across the abstract, introduction, and conclusion, follow [prose conventions](prose_style.md#connected-explanation).
+Use Good Writing's abstract and abbreviation guidance through the [shared writing guidance](../SKILL.md#shared-writing-guidance). Include the limit of earlier approaches, the evaluation setting, and any material qualification readers need to interpret the result. Adapt the progression to the paper's genre.
 
 Keep abstracts at or below **2,000 characters, including spaces**, as the user's established preference. Also satisfy any stricter current venue constraint; a later explicit user instruction can change this preference. Do not substitute a word count for the character check or assume that this alone establishes venue compliance.
 
 Count the final reader-facing abstract mechanically, including punctuation and displayed mathematical text. Exclude the abstract heading, LaTeX command syntax, and environment delimiters, but include text displayed through command arguments. For a plain-text paragraph, normalise source line wraps and repeated whitespace to single spaces, then use `len(" ".join(abstract.split()))`. Check the intended accepted reading when markup is present and recount after every further abstract edit. Use the venue's counting convention too when it differs.
-
-Use this sequence, adapting it to genre:
-
-1. Scientific problem or community bottleneck.
-2. Specific limitation in current approaches.
-3. Method, resource, protocol, or framework introduced.
-4. Evaluation setting: data/reference, scale, period, or physical case.
-5. Principal quantitative or mechanistic results.
-6. Important limitation and bounded implication when material.
-7. A constructive, future-facing synthesis as the final sentence.
 
 Always start the abstract's final sentence with “Together, …”. Use a subject that fits the contribution, such as “these experiments”, “these analyses” or “these results”. Connect the supported findings to a specific future scientific capability, application or next investigation. For example, “Together, these experiments established a foundation for [specific future capability or investigation].” Keep completed work in past tense and describe future progress as a possibility. Retain material limitations and uncertainty. For negative or unresolved findings, close on the useful constraint, clarified question or next decisive test that the work identified.
 
